@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myntra Clone - Online Fashion Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Offer strip -->
+  <div class="offer-strip">Extra 10% off on prepaid orders &nbsp;|&nbsp; Free delivery above &#8377;999 &nbsp;|&nbsp; 30 days easy returns</div>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="navbar">
+    <div class="nav-top">
+      <a href="#" class="logo" onclick="showCategory('All')">
+        <span class="logo-box">M</span>
+        <span class="logo-text">Myntra</span>
+      </a>
+
+      <!-- Category links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#products" data-category="Men" onclick="showCategory('Men')">Men</a>
+        <a href="#products" data-category="Women" onclick="showCategory('Women')">Women</a>
+        <a href="#products" data-category="Kids" onclick="showCategory('Kids')">Kids</a>
+        <a href="#products" data-category="Home" onclick="showCategory('Home')">Home &amp; Living</a>
+        <a href="#products" data-category="Beauty" onclick="showCategory('Beauty')">Beauty</a>
+      </nav>
+
+      <!-- Search bar -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for products, brands and more">
+        <button id="searchBtn" aria-label="Search">&#128269;</button>
+      </div>
+
+      <!-- Profile, Wishlist, Bag -->
+      <div class="nav-icons">
+        <button class="icon-btn" onclick="showToast('Login feature is not part of this project')">
+          <span class="icon">&#128100;</span><span class="icon-label">Profile</span>
+        </button>
+        <button class="icon-btn" onclick="openPanel('wishlist')">
+          <span class="icon">&#9825;</span><span class="icon-label">Wishlist</span>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" onclick="openPanel('bag')">
+          <span class="icon">&#128717;</span><span class="icon-label">Bag</span>
+          <span class="badge" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO BANNER ===== -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-small">End of Season Sale</p>
+        <h1>Flat 50-70% OFF<br>on top fashion brands</h1>
+        <p>Fresh styles for men, women and kids. Free delivery on orders above &#8377;999.</p>
+        <a href="#products" class="btn-primary" onclick="showCategory('All')">Shop Now</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" onerror="this.style.visibility='hidden'" alt="Sale banner" class="hero-img">
+    </section>
+
+    <!-- ===== BRAND DEALS ROW (filled by script.js) ===== -->
+    <section class="section deals-section">
+      <div class="deal-row" id="dealRow"></div>
+    </section>
+
+    <!-- ===== SHOP BY CATEGORY (filled by script.js) ===== -->
+    <section class="section">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="tile-grid" id="tileGrid"></div>
+    </section>
+
+    <!-- ===== TRENDING PRODUCTS ===== -->
+    <section class="section" id="products">
+      <div class="section-head">
+        <h2 class="section-title" id="productsTitle">Trending Now</h2>
+        <button class="link-btn" id="clearFilter" onclick="showCategory('All')">Show all products</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-msg" id="noResults" style="display:none;"></p>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Online Shopping</h4>
+        <a href="#products" onclick="showCategory('Men')">Men</a>
+        <a href="#products" onclick="showCategory('Women')">Women</a>
+        <a href="#products" onclick="showCategory('Kids')">Kids</a>
+        <a href="#products" onclick="showCategory('Home')">Home &amp; Living</a>
+        <a href="#products" onclick="showCategory('Beauty')">Beauty</a>
+      </div>
+      <div>
+        <h4>Useful Links</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Track Orders</a>
+        <a href="#">Returns &amp; Exchange</a>
+        <a href="#">Shipping Policy</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: support@myntraclone.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Lucknow, Uttar Pradesh, India</p>
+      </div>
+      <div>
+        <h4>Keep in Touch</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Myntra Clone. Made for a college assignment. Not the real Myntra.</p>
+  </footer>
+
+  <!-- ===== SIDE PANEL (used for both Bag and Wishlist) ===== -->
+  <div class="overlay" id="overlay" onclick="closeAll()"></div>
+  <aside class="side-panel" id="sidePanel">
+    <div class="panel-head">
+      <h3 id="panelTitle">Shopping Bag</h3>
+      <button class="close-btn" onclick="closeAll()" aria-label="Close">&times;</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+    <div class="panel-footer" id="panelFooter"></div>
+  </aside>
+
+  <!-- ===== PRODUCT DETAILS POPUP ===== -->
+  <div class="modal" id="detailsModal">
+    <div class="modal-box">
+      <button class="close-btn modal-close" onclick="closeAll()" aria-label="Close">&times;</button>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <!-- Small message that appears at the bottom -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
